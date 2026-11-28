@@ -1,0 +1,42 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# logging.yaml — Minimal structured logging configuration for ForecastForge.
+#
+# Loaded via Python's `logging.config.dictConfig`. A console handler with a
+# human-readable formatter, extended (ADR 0003) with request-scoped
+# correlation IDs: the serving API stamps every request with an
+# X-Request-ID (see forecastforge.serving.correlation), and the
+# correlation filter below makes it available as %(correlation_id)s on
+# every record. Records emitted outside a request — the CLI, the batch
+# monitoring jobs — carry the "-" placeholder, so one configuration
+# serves both worlds. Log aggregation and retention belong to the
+# deployment, not the library.
+
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s | %(levelname)-8s | %(correlation_id)s | %(name)s | %(message)s"
+    datefmt: "%Y-%m-%dT%H:%M:%S%z"
+
+filters:
+  correlation:
+    (): forecastforge.serving.correlation.CorrelationIdFilter
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: standard
+    filters: [correlation]
+    stream: ext://sys.stdout
+
+loggers:
+  forecastforge:
+    level: INFO
+    handlers: [console]
+    propagate: false
+
+root:
+  level: WARNING
+  handlers: [console]
