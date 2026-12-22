@@ -22,7 +22,7 @@
 # the extra to install is the documented answer for the rest.
 
 # Pinned by digest; Dependabot (docker ecosystem) proposes new digests.
-FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 
 LABEL org.opencontainers.image.title="ForecastForge Serving" \
     org.opencontainers.image.description="Stateless HTTP forecasting API: fit-per-request, no stored state (ADR 0002)." \
